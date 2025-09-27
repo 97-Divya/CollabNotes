@@ -1,0 +1,124 @@
+/* Landing Page Container */
+.landing-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: rgb(216, 236, 255); /* light blue background */
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+  height: 60px;
+  background-color: #ffffff; /* white navbar */
+  color: #000000; /* black text */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 200;
+}
+
+.nav-left h1, .nav-right button {
+  cursor: pointer;
+}
+
+.nav-left h1 {
+  color: #000; /* logo in black */
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-right button {
+  margin-left: 10px;
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: none;
+  background-color: #000; /* black button */
+  color: #fff; /* white text */
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.nav-right button:hover {
+  opacity: 0.85;
+}
+
+/* Hero Section */
+.hero {
+  flex: 0.3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-top: 60px; /* account for fixed navbar */
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #000; /* black heading */
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: #000; /* black subtext */
+}
+
+/* Login / Signup Form */
+.login-section {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2rem;
+  border-radius: 10px;
+  background-color: #ffffff; /* white form */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.login-form input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.login-form button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: #007bff; /* primary blue button */
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.login-form button:hover {
+  opacity: 0.9;
+}
+
+.login-form .toggle-auth {
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.login-form .link-button {
+  background: none;
+  border: none;
+  color: #007bff; /* blue link */
+  font-weight: bold;
+  margin-left: 5px;
+  cursor: pointer;
+}

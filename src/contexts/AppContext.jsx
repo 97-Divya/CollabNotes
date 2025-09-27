@@ -1,4 +1,3 @@
-// src/contexts/AppContext.jsx
 import { createContext, useContext, useReducer, useEffect } from 'react';
 
 const AppContext = createContext();
@@ -50,17 +49,29 @@ export function AppProvider({ children }) {
     const token = localStorage.getItem('token');
     const savedTheme = localStorage.getItem('theme');
     const savedNotes = localStorage.getItem('notes');
+    const savedUser = localStorage.getItem('user');
 
-    if (token) {
-      dispatch({ type: 'SET_USER', payload: { username: 'user' } });
+    if (token && savedUser) {
+      dispatch({ type: 'SET_USER', payload: JSON.parse(savedUser) });
     }
+
     if (savedTheme) {
       dispatch({ type: 'SET_THEME', payload: savedTheme });
     }
+
     if (savedNotes) {
       dispatch({ type: 'SET_NOTES', payload: JSON.parse(savedNotes) });
     }
   }, []);
+
+  // Persist user to localStorage whenever it changes
+  useEffect(() => {
+    if (state.user) {
+      localStorage.setItem('user', JSON.stringify(state.user));
+    } else {
+      localStorage.removeItem('user');
+    }
+  }, [state.user]);
 
   // Save notes to localStorage whenever they change
   useEffect(() => {

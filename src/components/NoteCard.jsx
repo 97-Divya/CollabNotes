@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../contexts/AppContext.jsx';
 import { mockApi } from '../utils/mockApi';
 import { formatDistanceToNow } from 'date-fns';
+import './NoteCard.css';
 
 export default function NoteCard({ note }) {
   const { dispatch } = useApp();

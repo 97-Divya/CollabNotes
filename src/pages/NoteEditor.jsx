@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApp } from '../contexts/AppContext.jsx';
 import { mockApi } from '../utils/mockApi';
+import './NoteEditor.css';
 
 export default function NoteEditor() {
   const { id } = useParams();
