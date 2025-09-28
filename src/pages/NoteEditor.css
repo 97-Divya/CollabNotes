@@ -1,79 +1,191 @@
-.note-editor {
+/* === PAGE LAYOUT === */
+.note-editor-page {
   background-color: #ffffff;
-  padding: var(--spacing);
-  border-radius: var(--border-radius);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing);
+  align-items: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
 }
 
-.note-editor h1 {
-  margin: 0 0 12px 0;
-  font-size: 1.3rem;
-  color: var(--text-color);
-}
-
-.note-editor form {
+/* === FORM CONTAINER === */
+.note-editor-container {
+  width: 100%;
+  max-width: 600px;
+  background: #fff;
+  padding: 24px 28px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
   display: flex;
   flex-direction: column;
-  gap: var(--spacing);
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.note-editor-container h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e293b;
+  text-align: center;
+}
+
+/* === FORM ELEMENTS === */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
 }
 
 .form-group input,
-.form-group textarea,
-.form-group select {
+.form-group textarea {
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #ccc;
-  border-radius: var(--border-radius);
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
   font-size: 1rem;
-  transition: border-color 0.2s ease;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+  background: #fff;
 }
 
 .form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus {
+.form-group textarea:focus {
   outline: none;
-  border-color: var(--primary-color);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
 }
 
-.form-actions {
+.form-group textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+/* === Custom Dropdown === */
+.custom-select {
+  width: 100%;
+  position: relative;
+  user-select: none;
+}
+
+.custom-select button {
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
   display: flex;
-  justify-content: flex-end;
-  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.form-actions button {
-  padding: 8px 16px;
-  font-weight: bold;
-  border-radius: var(--border-radius);
-  border: none;
+.custom-select button:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+}
+
+.custom-select button:hover {
+  background-color: #f1f5f9;
+}
+
+.custom-select button .arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.custom-select.open button .arrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown menu */
+.custom-select ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 4px 0 0 0;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  z-index: 100;
+  display: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform-origin: top;
+}
+
+.custom-select.open ul {
+  display: block;
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.custom-select ul li {
+  padding: 10px 14px;
   cursor: pointer;
   transition: background-color 0.2s ease;
+  border-radius: 6px;
 }
 
-.form-actions button[type="submit"] {
-  background-color: var(--primary-color);
-  color: white;
+.custom-select ul li:hover {
+  background-color: #e0f2ff;
 }
 
-.form-actions button[type="submit"]:hover {
-  background-color: #0056b3;
+/* === Action Buttons === */
+.form-actions-outside {
+  margin-top: 24px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
-.form-actions button[type="button"] {
-  background-color: #f0f0f0;
-  color: var(--text-color);
+.form-actions-outside button {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
 
-.form-actions button[type="button"]:hover {
-  background-color: #e0e0e0;
+/* Cancel button modern style */
+.form-actions-outside button.cancel {
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+.form-actions-outside button.cancel:hover {
+  background-color: #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Save button modern style */
+.form-actions-outside button.save {
+  background-color: #2563eb;
+  color: #fff;
+}
+.form-actions-outside button.save:hover {
+  background: linear-gradient(90deg, #1e40af, #2563eb);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .note-editor {
-    padding: 12px;
+  .note-editor-container {
+    padding: 16px 18px;
   }
 }

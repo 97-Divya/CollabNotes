@@ -1,7 +1,7 @@
-// src/pages/Settings.js
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../contexts/AppContext.jsx';
 import ThemeToggle from '../components/ThemeToggle';
+import './Settings.css';
 
 export default function Settings() {
   const { dispatch } = useApp();

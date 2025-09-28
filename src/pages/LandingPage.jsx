@@ -1,12 +1,12 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useApp } from '../contexts/AppContext.jsx';
+import { useState } from 'react';
+import { useApp } from "../contexts/AppContext.jsx";
 import Navbar from '../components/Navbar.jsx';
 import './LandingPage.css';
 
 export default function LandingPage() {
   const navigate = useNavigate();
-  const { dispatch } = useApp();
+  const { dispatch, theme } = useApp();
 
   const [isSignup, setIsSignup] = useState(false);
   const [username, setUsername] = useState('');
@@ -21,7 +21,6 @@ export default function LandingPage() {
     e.preventDefault();
     setError('');
     setSuccessMsg('');
-
     const users = getUsers();
 
     if (isSignup) {
@@ -31,7 +30,6 @@ export default function LandingPage() {
 
       const newUser = { username, password };
       localStorage.setItem('users', JSON.stringify([...users, newUser]));
-
       setSuccessMsg('Signup successful! Please log in.');
       setIsSignup(false);
       setUsername('');
@@ -44,27 +42,22 @@ export default function LandingPage() {
       localStorage.setItem('token', 'mock-jwt-token');
       localStorage.setItem('user', JSON.stringify({ username }));
       dispatch({ type: 'SET_USER', payload: { username } });
-
       navigate('/dashboard');
     }
   };
 
   return (
-    <div className="landing-page">
-      {/* Navbar showing only Login/Signup buttons */}
-      <Navbar showAuthButtonsOnly={true} />
+    <div className={`landing-page ${theme}`}>
+      <Navbar />
 
-      {/* Hero Section */}
       <section className="hero">
         <h2>Welcome to CollabNotes</h2>
         <p>Your collaborative note-taking solution.</p>
       </section>
 
-      {/* Login / Signup Form */}
       <section className="login-section">
         <form onSubmit={handleSubmit} className="login-form">
           <h2>{isSignup ? 'Sign Up' : 'Login'}</h2>
-
           {error && <div className="error">{error}</div>}
           {successMsg && <div className="success">{successMsg}</div>}
 
@@ -75,7 +68,6 @@ export default function LandingPage() {
             onChange={(e) => setUsername(e.target.value)}
             required
           />
-
           <input
             type="password"
             placeholder="Password"
@@ -83,7 +75,6 @@ export default function LandingPage() {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-
           {isSignup && (
             <input
               type="password"

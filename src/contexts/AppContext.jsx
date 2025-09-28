@@ -64,7 +64,7 @@ export function AppProvider({ children }) {
     }
   }, []);
 
-  // Persist user to localStorage whenever it changes
+  // Persist user to localStorage whenever changed
   useEffect(() => {
     if (state.user) {
       localStorage.setItem('user', JSON.stringify(state.user));
@@ -73,29 +73,24 @@ export function AppProvider({ children }) {
     }
   }, [state.user]);
 
-  // Save notes to localStorage whenever they change
+  // Save notes whenever they change
   useEffect(() => {
     localStorage.setItem('notes', JSON.stringify(state.notes));
   }, [state.notes]);
 
-  // Save theme to localStorage whenever it changes
+  // Save theme and update <html> attribute
   useEffect(() => {
     localStorage.setItem('theme', state.theme);
     document.documentElement.setAttribute('data-theme', state.theme);
   }, [state.theme]);
 
-  const value = {
-    ...state,
-    dispatch
-  };
+  const value = { ...state, dispatch };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 
 export function useApp() {
   const context = useContext(AppContext);
-  if (!context) {
-    throw new Error('useApp must be used within an AppProvider');
-  }
+  if (!context) throw new Error('useApp must be used within an AppProvider');
   return context;
 }

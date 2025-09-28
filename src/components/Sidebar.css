@@ -1,58 +1,188 @@
 :root {
-  --sidebar-width: 250px;
-  --primary-color: #4f46e5;
-  --secondary-color: #f3f4f6;
-  --text-color: #111827;
-  --spacing: 16px;
-  --border-radius: 8px;
+  --sidebar-width: 280px;
+  --spacing-unit: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+
+  --text-color-primary: #111827;       /* Black-ish text */
+  --text-color-secondary: #6b7280;     /* Gray text */
+
+  --bg-color-sidebar: #e9e9e9;         /* Sidebar background */
+  --bg-color-hover: #829dd3;           /* Blue hover color */
+  --bg-color-active: #829dd3;          /* Active blue */
+
+  --btn-radius: 12px;
+  --btn-padding-y: 10px;
+  --btn-padding-x: 14px;
+
+  --transition-fast: 0.25s ease;
 }
 
+/* === Sidebar Container === */
 .sidebar {
   width: var(--sidebar-width);
-  background-color: var(--secondary-color);
-  padding: var(--spacing);
+  background-color: var(--bg-color-sidebar);
+  padding: var(--spacing-lg) var(--spacing-unit);
   display: flex;
   flex-direction: column;
   height: 100vh;
-  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  overflow: hidden; /* prevents children from overflowing */
 }
 
-.btn-new-note {
-  background-color: var(--primary-color);
-  color: white;
-  border: none;
-  border-radius: var(--border-radius);
-  padding: 10px 16px;
-  cursor: pointer;
-  font-weight: bold;
-  margin-bottom: var(--spacing);
+/* Sidebar header/logo */
+.sidebar-header {
+  margin-bottom: var(--spacing-lg);
 }
 
-.btn-new-note:hover {
-  background-color: #4338ca; /* slightly darker on hover */
+.app-logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-color-primary);
 }
 
-.sidebar-nav {
+/* === Buttons / Links === */
+.sidebar-links-group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: var(--spacing);
+  gap: var(--spacing-md);
 }
 
-.sidebar-nav a {
-  padding: 8px 12px;
-  border-radius: var(--border-radius);
-  color: var(--text-color);
-  font-weight: 500;
+.sidebar-links-group a {
+  display: flex;
+  align-items: center;
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border-radius: var(--btn-radius);
   text-decoration: none;
-  transition: 0.2s;
+  color: var(--text-color-primary);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.sidebar-nav a:hover {
-  background-color: var(--primary-color);
-  color: white;
+.sidebar-links-group a .link-icon {
+  font-size: 1.1rem;
+  margin-right: var(--spacing-unit);
+  color: var(--text-color-secondary);
+  width: 20px;
 }
 
-.sidebar-utilities {
-  margin-top: auto;
+.sidebar-links-group a:hover {
+  background-color: var(--bg-color-hover);
+  color: #ffffff;
+}
+.sidebar-links-group a:hover .link-icon {
+  color: #ffffff;
+}
+
+.sidebar-links-group a.active {
+  background-color: var(--bg-color-active);
+  color: #ffffff;
+  font-weight: 600;
+}
+.sidebar-links-group a.active .link-icon {
+  color: #ffffff;
+}
+
+/* === Add Note Button === */
+.add-note-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border-radius: var(--btn-radius);
+
+  border: none;                               /* 🟢 Removes default black border */
+
+  background-color: #f9fafb;
+  color: var(--text-color-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  margin-bottom: var(--spacing-md);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.add-note-btn svg {
+  margin-right: var(--spacing-unit);
+  color: var(--text-color-secondary);
+}
+
+.add-note-btn:hover {
+  background-color: var(--bg-color-hover);
+  color: #ffffff;
+}
+.add-note-btn:hover svg {
+  color: #ffffff;
+}
+
+/* === Search Bar === */
+.search-bar {
+  width: 100%;                       /* stays inside sidebar width */
+  margin-bottom: var(--spacing-md);
+  box-sizing: border-box;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border: none;
+  border-radius: var(--btn-radius);
+  background-color: #f9fafb;          /* same as default buttons */
+  color: var(--text-color-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  outline: none;
+  box-shadow: inset 0 0 0 1px #e5e7eb;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  box-sizing: border-box;
+}
+
+.search-bar input::placeholder {
+  color: var(--text-color-secondary);
+}
+
+.search-bar input:hover {
+  background-color: var(--bg-color-hover);
+  color: #ffffff;
+}
+
+.search-bar input:hover::placeholder {
+  color: #ffffff;                     /* placeholder turns white on hover */
+}
+
+.search-bar input:focus {
+  background-color: var(--bg-color-hover);
+  color: #ffffff;
+}
+
+/* === Profile Card === */
+.profile-card {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-unit);
+  background-color: #f9fafb;
+  border-radius: var(--btn-radius);
+  margin-top: auto; /* push to bottom */
+}
+
+.profile-avatar {
+  font-size: 2.5rem;
+  margin-right: var(--spacing-unit);
+  border-radius: 50%;
+  color: var(--text-color-secondary);
+}
+
+.profile-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.profile-email {
+  font-size: 0.75rem;
+  color: var(--text-color-secondary);
 }

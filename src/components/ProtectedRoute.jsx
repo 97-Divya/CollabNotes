@@ -1,6 +1,5 @@
 import { Navigate } from "react-router-dom";
 import { useApp } from "../contexts/AppContext.jsx";
-import Navbar from "./Navbar.jsx";
 import Sidebar from "./Sidebar.jsx";
 
 export default function ProtectedRoute({ children }) {
@@ -18,12 +17,11 @@ export default function ProtectedRoute({ children }) {
 
   return (
     <div style={{ display: "flex", minHeight: "100vh" }}>
-      {/* Sidebar */}
+      {/* Sidebar for authenticated users */}
       <Sidebar />
 
-      {/* Main content + Navbar */}
+      {/* Main content */}
       <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-        <Navbar />
         <main style={{ flex: 1, padding: "20px", overflowY: "auto" }}>
           {children}
         </main>

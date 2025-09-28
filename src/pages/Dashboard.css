@@ -1,30 +1,86 @@
-:root {
-  --primary-color: #007bff;
-  --secondary-color: #f8f9fa;
-  --bg-color: #f5f5f5;
-  --text-color: #333;
+:root,
+[data-theme="light"] {
+  --primary-color: #3b82f6;
+  --secondary-color: #14b8a6;
+  --bg-color: #f9fafb;
+  --text-color: #1f2937;
   --sidebar-width: 240px;
-  --border-radius: 8px;
+  --border-radius: 12px;
   --spacing: 16px;
+  --card-bg-color: #ffffff;
+  --border-color: #e5e7eb;
+  --btn-bg: #3b82f6;
+  --btn-text: #ffffff;
 }
 
-/* Dashboard Container */
+[data-theme="dark"] {
+  --primary-color: #2563eb;
+  --secondary-color: #14b8a6;
+  --bg-color: #1e293b;
+  --text-color: #f8fafc;
+  --sidebar-width: 240px;
+  --border-radius: 12px;
+  --spacing: 16px;
+  --card-bg-color: #273349;
+  --border-color: #334155;
+  --btn-bg: #2563eb;
+  --btn-text: #ffffff;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', sans-serif;
+}
+
+/* === Dashboard Layout === */
 .dashboard {
   display: flex;
   flex-direction: column;
   height: 100vh;
-  background-color: var(--bg-color);
 }
 
-/* Dashboard Layout */
 .dashboard-layout {
   display: flex;
   flex: 1;
-  margin-top: 60px; /* offset navbar */
+  margin-top: 60px; /* for Navbar */
   overflow: hidden;
 }
 
-/* Main Content */
+/* Sidebar */
+.sidebar {
+  flex: 0 0 var(--sidebar-width);
+  background-color: var(--card-bg-color);
+  padding: var(--spacing);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+}
+
+.sidebar-nav {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-nav a {
+  padding: 12px 0;
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.sidebar-nav a:hover {
+  color: var(--primary-color);
+}
+
+.sidebar-spacer {
+  flex: 1;
+}
+
+/* Main content */
 .dashboard-main {
   flex: 1;
   padding: var(--spacing);
@@ -34,24 +90,92 @@
   gap: var(--spacing);
 }
 
-/* Notes Grid */
+/* Header */
+.notes-header, .dashboard-page h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing);
+}
+
+/* Notes grid */
 .notes-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: var(--spacing);
 }
 
-/* Note Editor */
-.note-editor {
-  margin-top: var(--spacing);
+/* Note cards */
+.note-card {
+  background: var(--card-bg-color);
+  border-radius: var(--border-radius);
+  padding: var(--spacing);
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Responsive */
+.note-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.note-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.note-card p {
+  font-size: 0.95rem;
+  color: var(--text-color);
+  margin: 0;
+  max-height: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  margin-top: 80px;
+}
+
+.empty-state p {
+  font-size: 1rem;
+  color: var(--text-color);
+  margin-bottom: 16px;
+}
+
+.btn-new-note {
+  padding: 12px 28px;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  /* Remove transition to make click instant */
+  transition: none;
+}
+
+.btn-new-note:hover {
+  background-color: var(--primary-color); /* simple hover effect without animation */
+}
+
+/* Responsive adjustments */
 @media (max-width: 1024px) {
   .dashboard-layout {
     flex-direction: column;
   }
+
   .dashboard-main {
-    padding: 12px;
+    padding: 16px;
+  }
+
+  .sidebar {
+    flex: none;
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
   }
 }

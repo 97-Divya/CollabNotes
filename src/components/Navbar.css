@@ -1,55 +1,75 @@
+/* src/components/Navbar.css */
+
+/* --- Custom Properties (Variables) --- */
+/* NOTE: These variables should ideally be in a global file like src/styles/theme.js or src/App.css */
+:root {
+  --navbar-height: 56px;
+  /* UPDATED: Cream background color */
+  --bg-color-primary: #f8f0f3; 
+  /* UPDATED: Black text color */
+  --text-color-dark: #000000; 
+  --shadow-light: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --color-brand-primary: #2563eb; 
+  /* ADDED: Hover background for the theme toggle for better contrast */
+  --bg-color-hover: rgba(0, 0, 0, 0.05); 
+}
+
+/* Navbar container */
 .navbar {
+  /* This is the key for logo on left and toggle on right */
   display: flex;
-  justify-content: space-between;
+  justify-content: space-between; 
   align-items: center;
   padding: 0 1.5rem;
-  height: 60px;
-  background: #ffffff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  height: var(--navbar-height);
+  background: var(--bg-color-primary); /* Applies cream color */
+  box-shadow: var(--shadow-light);
+  /* Ensures the navbar stays at the top of the viewport */
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 200;
+  box-sizing: border-box; 
 }
 
-.navbar-left {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
+/* App Logo */
 .app-logo {
-  font-size: 1.4rem;
-  font-weight: bold;
-  color: #000000;
-  cursor: pointer;
-}
-
-.btn-toggle {
-  font-size: 1.5rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-.navbar-right {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.btn-logout {
-  background: none;
-  border: none;
-  color: #000000;
-  padding: 0.45rem 0.9rem;
-  margin: 0;
-  font-weight: 500;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-color-dark); /* Applies black color */
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
-.btn-logout:hover {
-  color: #555555;
+.app-logo:hover {
+  color: var(--color-brand-primary); 
+}
+
+/* Theme Toggle Button */
+.btn-theme-toggle {
+  font-size: 1.3rem;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-color-dark); /* Applies black color */
+  padding: 0.5rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-theme-toggle:hover {
+  background: var(--bg-color-hover); 
+  color: var(--color-brand-primary);
+}
+
+/* Focus/Accessibility styling */
+button:focus,
+.app-logo:focus {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
 }

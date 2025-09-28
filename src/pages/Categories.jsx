@@ -1,6 +1,7 @@
-// src/pages/Categories.js
 import { Link } from 'react-router-dom';
 import { useApp } from '../contexts/AppContext.jsx';
+import './Categories.css';
+
 export default function Categories() {
   const { notes } = useApp();
 
